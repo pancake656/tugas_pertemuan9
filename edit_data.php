@@ -1,45 +1,45 @@
 <?php
-// Tampilkan semua error
+
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 include 'koneksi.php';
 
-// Ambil ID dari URL
+
 if (!isset($_GET['id'])) {
     header('Location: index.php');
     exit;
 }
 $id = $_GET['id']; 
 
-// Ambil data lama dari database
+
 $query_select = "SELECT * FROM produk WHERE id_produk = $id";
 $result_select = mysqli_query($koneksi, $query_select);
 $data = mysqli_fetch_assoc($result_select);
 
-// Jika data tidak ditemukan
+
 if (!$data) {
     echo "<script>alert('Data tidak ditemukan!'); window.location='index.php';</script>";
     exit;
 }
 
-// Cek jika form update disubmit
+
 if (isset($_POST['update'])) {
 
-    // Amankan string
+    
     $nama = mysqli_real_escape_string($koneksi, $_POST['nama_produk']);
     $desc = mysqli_real_escape_string($koneksi, $_POST['deskripsi']);
     $kategori = mysqli_real_escape_string($koneksi, $_POST['kategori']);
 
-    // Variabel non-string
+    
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
     $tanggal = $_POST['tanggal_input'];
     $gambar_lama = $_POST['gambar_lama']; 
 
-    // Cek apakah user upload gambar baru
+    
     if ($_FILES['gambar']['name'] != "") {
-        // Jika upload gambar baru
+        
         $gambar = $_FILES['gambar']['name'];
         $tmp_name = $_FILES['gambar']['tmp_name'];
         $folder = "uploads/";
@@ -50,7 +50,7 @@ if (isset($_POST['update'])) {
             unlink($folder . $gambar_lama);
         }
     } else {
-        // Jika tidak upload gambar baru
+        
         $gambar_escaped = mysqli_real_escape_string($koneksi, $gambar_lama);
     }
 

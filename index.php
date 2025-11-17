@@ -1,23 +1,23 @@
 <?php
-// Tampilkan semua error
+
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 include 'koneksi.php'; 
 
-$keyword = ""; // Default keyword kosong
+$keyword = ""; 
 
-// Logika Search (mencari berdasarkan 'keyword' dari form)
+
 $query = "SELECT * FROM produk";
 if (isset($_GET['keyword']) && !empty($_GET['keyword'])) {
-    $keyword = mysqli_real_escape_string($koneksi, $_GET['keyword']); // Amankan keyword
+    $keyword = mysqli_real_escape_string($koneksi, $_GET['keyword']); 
     $query = "SELECT * FROM produk 
               WHERE nama_produk LIKE '%$keyword%' 
               OR kategori LIKE '%$keyword%' 
               OR deskripsi LIKE '%$keyword%'";
 }
 
-// Menambahkan ORDER BY untuk mengurutkan berdasarkan tanggal terbaru (Sesuai PDF Tugas)
+
 $query .= " ORDER BY tanggal_input DESC";
 
 $result = mysqli_query($koneksi, $query);

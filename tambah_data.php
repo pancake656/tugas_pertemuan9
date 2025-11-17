@@ -1,41 +1,41 @@
 <?php
-// Tampilkan semua error
+
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 include 'koneksi.php'; 
 
-// Cek jika form disubmit
+
 if (isset($_POST['submit'])) {
 
-    // Amankan string dengan mysqli_real_escape_string
+    
     $nama = mysqli_real_escape_string($koneksi, $_POST['nama_produk']);
     $desc = mysqli_real_escape_string($koneksi, $_POST['deskripsi']);
     $kategori = mysqli_real_escape_string($koneksi, $_POST['kategori']);
     
-    // Variabel non-string
+    
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
     $tanggal = $_POST['tanggal_input'];
 
-    // Logika Upload Gambar
+
     $gambar = $_FILES['gambar']['name'];
     $tmp_name = $_FILES['gambar']['tmp_name'];
     $folder = "uploads/"; 
 
-    // Pindahkan file gambar ke folder uploads
+    
     if (!empty($gambar) && move_uploaded_file($tmp_name, $folder . $gambar)) {
         
         $gambar_escaped = mysqli_real_escape_string($koneksi, $gambar);
 
-        // Query INSERT data
+        
         $query = "INSERT INTO produk (nama_produk, deskripsi, harga, stok, gambar, kategori, tanggal_input) 
                   VALUES ('$nama', '$desc', '$harga', '$stok', '$gambar_escaped', '$kategori', '$tanggal')";
         
         if (mysqli_query($koneksi, $query)) {
             echo "<script>alert('Data berhasil ditambahkan!'); window.location='index.php';</script>";
         } else {
-            // Tampilkan error jika query gagal
+            
             echo "<script>alert('Gagal menambahkan data! Error: " . mysqli_error($koneksi) . "');</script>";
         }
     } else if (empty($gambar)) {

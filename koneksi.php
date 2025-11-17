@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
-$user = "root"; // Default username XAMPP
-$pass = "";     // Default password XAMPP
+$user = "root"; 
+$pass = "";     
 $db   = "db_nets_bakery";
 
 $koneksi = mysqli_connect($host, $user, $pass, $db);
